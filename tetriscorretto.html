@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tetris - ANCE Lombardia</title>
+  <style>
+    :root{
+      --bg:#f5f6f8;        /* page background */
+      --panel:#e9eef3;     /* board background */
+      --text:#0b1a2b;
+      --muted:#606b76;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text)}
+    .wrap{min-height:100%;display:flex;gap:24px;align-items:center;justify-content:center;padding:24px}
+    .board{background:var(--panel);padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.06);display:flex;gap:16px}
+    canvas{background:#dfe6ea;border-radius:6px;image-rendering:pixelated}
+    .info{display:flex;flex-direction:column;gap:12px;color:var(--muted)}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,255,255,0.6));padding:10px;border-radius:8px;min-width:160px}
+    .controls{font-size:13px;line-height:1.5}
+    button{cursor:pointer;border:0;padding:8px 10px;border-radius:8px;background:#0b5ea5;color:#fff}
+    .overlay{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="board" style="position:relative">
+      <canvas id="tetris" width="240" height="400"></canvas>
+      <div class="info">
+        <div class="card">
+          <h2 style="margin:0">Tetris — ANCE Lombardia</h2>
+          <div style="font-size:13px;color:var(--muted)">Salva come <code>index.html</code> per GitHub Pages.</div>
+        </div>
+        <div class="card">
+          <div>Score: <span id="score">0</span></div>
+          <div>Lines: <span id="lines">0</span></div>
+          <div>Level: <span id="level">0</span></div>
+        </div>
+        <div class="card controls">
+          <strong>Comandi</strong>
+          <div>← / → : Muovi</div>
+          <div>↓ : Soft drop</div>
+          <div>Space : Hard drop</div>
+          <div>↑ / X / Z : Ruota</div>
+          <div>P : Pausa</div>
+          <div>R : Reset</div>
+        </div>
+        <div class="card">
+          <button id="restart">Restart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ---------- CONFIG ----------
+const COLS = 10;
+const ROWS = 20;
+const BLOCK = 20; // px per cell
+const canvas = document.getElementById(
